@@ -251,7 +251,7 @@ view('home');
   if(!current)return;stopVoice();
   let c=current,slides=c.slides&&c.slides.length?c.slides:defaultSlides(c);
   playerIndex=Math.max(0,Math.min(playerIndex,slides.length-1));
-  let s=slides[playerIndex],img=safe(s.imageUrl||c.imageUrl),video=safe(s.videoUrl||c.videoUrl);if(!s.sceneType){let t=(c.concept+' '+c.subject).toLowerCase();if(/consecutive|gauss|sum of natural|natural numbers.*sum/.test(t))s.sceneType='pair-sum';else if(/pattern|sequence|number series/.test(t))s.sceneType='sequence';else if(/water cycle/.test(t))s.sceneType='water-cycle';else if(/circuit|electricity|electrical/.test(t))s.sceneType='circuit';else if(/sentence|noun|verb|pronoun|adjective|word order/.test(t))s.sceneType='sentence';else if(/budget|income|expense|profit|loss|money/.test(t))s.sceneType='budget';else s.sceneType='none';if(s.sceneType==='sentence')s.sceneData='The, learner, reads, a, book';if(s.sceneType==='budget')s.sceneData='1000,350';}
+  let s=slides[playerIndex],img=safe(s.imageUrl||c.imageUrl),video=safe(s.videoUrl||c.videoUrl),resource=safe(s.resourceUrl||c.resourceUrl);if(!s.sceneType){let t=(c.concept+' '+c.subject).toLowerCase();if(/consecutive|gauss|sum of natural|natural numbers.*sum/.test(t))s.sceneType='pair-sum';else if(/pattern|sequence|number series/.test(t))s.sceneType='sequence';else if(/water cycle/.test(t))s.sceneType='water-cycle';else if(/circuit|electricity|electrical/.test(t))s.sceneType='circuit';else if(/sentence|noun|verb|pronoun|adjective|word order/.test(t))s.sceneType='sentence';else if(/budget|income|expense|profit|loss|money/.test(t))s.sceneType='budget';else s.sceneType='none';if(s.sceneType==='sentence')s.sceneData='The, learner, reads, a, book';if(s.sceneType==='budget')s.sceneData='1000,350';}
   let activity=s.activity||null,actHtml='';
   if(activity&&activity.prompt){
    actHtml='<div class="gm-activity"><div class="gm-kicker">YOUR TURN</div><h3>'+esc(activity.prompt)+'</h3>'+
@@ -264,7 +264,7 @@ view('home');
    '<div class="gm-slide-grid"><section class="gm-slide-copy"><div class="gm-kicker">'+esc(s.phaseTitle||({hook:'REAL-LIFE INTRODUCTION',challenge:'LEARNING CHALLENGE',explore:'EXPLORE THE CONCEPT',vocabulary:'KEY VOCABULARY',model:'TEACHER DEMONSTRATION',guided:'GUIDED PRACTICE',independent:'INDEPENDENT PRACTICE',mistakes:'COMMON MISTAKES',transfer:'APPLICATION',recap:'LESSON RECAP'}[s.stage]||'LESSON PHASE'))+' • '+esc(c.subject)+' • GRADE '+c.grade+'</div><h1>'+esc(s.title||c.concept)+'</h1><div class="gm-slide-body">'+esc(s.body||'').replace(/\n/g,'<br>')+'</div>'+
    (s.examples?'<div class="gm-slide-example"><b>Example</b><br>'+esc(s.examples)+'</div>':'')+(s.workedSolution?'<div class="gm-slide-example"><b>Teacher worked answer / method</b><br>'+esc(s.workedSolution).replace(/\\n/g,'<br>')+'</div>':'')+
    (s.keyPoint?'<div class="gm-slide-tip"><b>Remember</b><br>'+esc(s.keyPoint)+'</div>':'')+
-   (video?'<p><a href="'+esc(video)+'" target="_blank" rel="noopener">▶ Open supporting video</a></p>':'')+
+   (video?'<p><a href="'+esc(video)+'" target="_blank" rel="noopener">▶ Open supporting video</a></p>':'')+(resource?'<p><a href="'+esc(resource)+'" target="_blank" rel="noopener">↗ Open worksheet / presentation / resource</a></p>':'')+
    '</section><section class="gm-slide-visual">'+(s.sceneType&&s.sceneType!=='none'?gmVisualScene(s):'')+(img?'<img src="'+esc(img)+'" alt="Lesson visual" onerror="this.style.display=\'none\'">':'<div class="gm-visual-placeholder"><div class="gm-orbit">GM</div><b>See it. Hear it. Understand it.</b><span>Interactive learning</span></div>')+
    (s.embedUrl&&safe(s.embedUrl)?'<iframe src="'+esc(s.embedUrl)+'" title="Lesson resource" allowfullscreen loading="lazy"></iframe>':'')+'</section></div>'+
    actHtml+
@@ -297,6 +297,7 @@ view('home');
    '<label>Voice-over script</label><textarea class="gm-s-narration" rows="3" style="width:100%" placeholder="Write exactly what the narrator should say...">'+esc(s.narration||'')+'</textarea>'+
    '<div class="gm-editor-grid"><div><label>Narration language</label><select class="gm-s-language"><option value="en-ZA" '+((s.language||'en-ZA')==='en-ZA'?'selected':'')+'>English (South Africa)</option><option value="af-ZA" '+(s.language==='af-ZA'?'selected':'')+'>Afrikaans (South Africa)</option></select></div><div><label>Image URL (optional)</label><input class="gm-s-image" style="width:100%" value="'+esc(s.imageUrl||'')+'" placeholder="https://..."></div></div>'+
    '<label>Supporting video URL (optional)</label><input class="gm-s-video" style="width:100%" value="'+esc(s.videoUrl||'')+'" placeholder="YouTube or other video link">'+
+   '<label>Worksheet / PDF / presentation URL (optional)</label><input class="gm-s-resource" style="width:100%" value="'+esc(s.resourceUrl||'')+'" placeholder="Link to a worksheet, PDF or presentation">'+
    '<label>Embedded learning resource URL (optional)</label><input class="gm-s-embed" style="width:100%" value="'+esc(s.embedUrl||'')+'" placeholder="Embeddable resource URL">'+
    '<label>Recorded audio URL (optional — overrides generated narration)</label><input class="gm-s-audio" style="width:100%" value="'+esc(s.audioUrl||'')+'" placeholder="Link to an MP3 or audio file">'+
    '<label>Examples (optional)</label><textarea class="gm-s-examples" rows="2" style="width:100%">'+esc(s.examples||'')+'</textarea>'+
@@ -311,7 +312,7 @@ view('home');
   return [...document.querySelectorAll('.gm-slide-editor')].map(el=>{
    let val=cl=>el.querySelector(cl)?.value.trim()||'',opts=val('.gm-a-options').split('|').map(x=>x.trim()).filter(Boolean),prompt=val('.gm-a-prompt'),activity=null;
    if(prompt){let n=Math.max(1,Number(val('.gm-a-correct')||1));activity={prompt,options:opts,correct:n-1,feedback:val('.gm-a-feedback'),tryAgain:val('.gm-a-retry')}}
-   return {stage:val('.gm-s-stage')||'custom',phaseTitle:val('.gm-s-phase-title'),title:val('.gm-s-title'),body:val('.gm-s-body'),workedSolution:val('.gm-s-worked'),videoUrl:safe(val('.gm-s-video')),embedUrl:safe(val('.gm-s-embed')),sceneType:val('.gm-s-scene')||'none',sceneData:val('.gm-s-scenedata'),narration:val('.gm-s-narration'),language:val('.gm-s-language')||'en-ZA',imageUrl:safe(val('.gm-s-image')),audioUrl:safe(val('.gm-s-audio')),examples:val('.gm-s-examples'),keyPoint:val('.gm-s-key'),activity};
+   return {stage:val('.gm-s-stage')||'custom',phaseTitle:val('.gm-s-phase-title'),title:val('.gm-s-title'),body:val('.gm-s-body'),workedSolution:val('.gm-s-worked'),videoUrl:safe(val('.gm-s-video')),embedUrl:safe(val('.gm-s-embed')),resourceUrl:safe(val('.gm-s-resource')),sceneType:val('.gm-s-scene')||'none',sceneData:val('.gm-s-scenedata'),narration:val('.gm-s-narration'),language:val('.gm-s-language')||'en-ZA',imageUrl:safe(val('.gm-s-image')),audioUrl:safe(val('.gm-s-audio')),examples:val('.gm-s-examples'),keyPoint:val('.gm-s-key'),activity};
   });
  }
  function renderStudio(editId){
