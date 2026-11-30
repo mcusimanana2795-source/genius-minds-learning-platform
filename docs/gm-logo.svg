@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title">
+<title id="title">Genius Minds GM education logo</title>
+<defs>
+ <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24599a"/><stop offset=".52" stop-color="#102b55"/><stop offset="1" stop-color="#071a36"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a6"/><stop offset=".45" stop-color="#e6b84f"/><stop offset="1" stop-color="#a9761d"/></linearGradient>
+</defs>
+<path d="M40 91 160 29 280 91 160 151Z" fill="url(#navy)" stroke="url(#gold)" stroke-width="7" stroke-linejoin="round"/>
+<path d="M160 151v28" stroke="#d9aa45" stroke-width="5"/><circle cx="160" cy="183" r="6" fill="#e8bd5c"/>
+<text x="160" y="228" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="112" font-weight="900" letter-spacing="-10" fill="url(#navy)" stroke="url(#gold)" stroke-width="5" paint-order="stroke">GM</text>
+<path d="M43 260 Q99 235 158 272 Q220 235 277 260 L277 289 Q218 265 160 300 Q101 265 43 289Z" fill="url(#navy)" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"/>
+<path d="M160 272v28" stroke="#f4d783" stroke-width="4"/>
+<path d="M247 43l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" fill="url(#gold)"/>
+</svg>
