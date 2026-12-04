@@ -218,7 +218,7 @@ view('home');
   stopVoice();
   if(s.audioUrl){let a=$('gmSlideAudio');if(a){a.src=safe(s.audioUrl);a.play().catch(()=>alert('Press play on the audio player to hear this recording.'));return}}
   if(!('speechSynthesis'in window)){alert('Audio narration is not supported in this browser.');return}
-  let text=s.narration||s.body||s.title;if(s.stage==='explore'||s.stage==='model'||s.stage==='guided'||/explore|teacher|guided|demonstration/i.test(s.phaseTitle||'')){text+=' Teacher guidance. '+gmBeginnerGuide(c,s).replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ')}let u=new SpeechSynthesisUtterance(text);
+  let text=s.narration||s.body||s.title;if(s.stage==='explore'||s.stage==='model'||s.stage==='guided'||/explore|teacher|guided|demonstration/i.test(s.phaseTitle||'')){text+=' Teacher guidance. '+gmBeginnerGuide(c,s).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ')}let u=new SpeechSynthesisUtterance(text);
   u.lang=s.language||(/afrikaans/i.test(c.subject)?'af-ZA':'en-ZA');u.rate=Number($('gmVoiceRate')?.value||.9);
   speechSynthesis.speak(u);
  };
