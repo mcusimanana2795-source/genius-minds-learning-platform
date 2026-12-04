@@ -500,7 +500,7 @@ function resolve(c){
   'design':'design','visual-art':'arts','performing-arts':'arts',
   'ems-foundations':'ems','ems-economy':'ems','history':'history','geography':'geography'
  })[p.key]||p.key;
- d.visualMarkup=visual[visualKey]||visual.language;
+ d.visualMarkup=visual[visualKey]||null;
  return d;
 }
 window.GM_TOPIC_LESSONS={version:'2026.12.04',resolve};
