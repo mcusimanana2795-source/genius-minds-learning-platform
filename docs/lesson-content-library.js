@@ -40,7 +40,7 @@ check:'The rule for 3, 6, 9, 12 is add 2.',
 correct:false,reason:'Each term increases by 3, so the rule is add 3.',
 visual:'pattern'
 }},
-{subject:/Mathematics/,match:/^(?!.*decimals).*fractions?|fraction/i,key:'fraction',d:{
+{subject:/Mathematics/,match:/^(?!.*decimals).*fraction/i,key:'fraction',d:{
 intro:'A sandwich is cut into four equal pieces. If you eat one piece, you have eaten one part out of four equal parts.',
 definition:'A fraction represents equal parts of one whole or a group. The denominator is the bottom number and tells how many equal parts make the whole. The numerator is the top number and tells how many parts are selected.',
 teach:'In 3/4, the denominator 4 means the whole is divided into four equal parts. The numerator 3 means three of those parts are selected. The parts must be equal. To compare fractions, use the same-sized whole. For example, 1/2 is larger than 1/4 because one half is more of the same whole than one quarter.',
