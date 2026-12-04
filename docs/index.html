@@ -310,8 +310,9 @@ view('home');
   let c=current,slides=c.slides&&c.slides.length?c.slides:defaultSlides(c);
   playerIndex=Math.max(0,Math.min(playerIndex,slides.length-1));
   let s=slides[playerIndex],img=safe(s.imageUrl||c.imageUrl),video=safe(s.videoUrl||c.videoUrl),resource=safe(s.resourceUrl||c.resourceUrl);if(!s.sceneType||s.sceneType==='none'){
-   let t=(c.concept+' '+c.subject).toLowerCase();
-   if(/living|non-living|life process/.test(t))s.sceneType='living-things';
+   let slideText=(s.title+' '+s.body).toLowerCase(),t=(c.concept+' '+c.subject+' '+slideText).toLowerCase();
+   if(/seed|sprout|young plant|germinat|plant life cycle|growth stages|discover how.*grow/.test(slideText))s.sceneType='plant-cycle';
+   else if(/living|non-living|life process/.test(t))s.sceneType='living-things';
    else if(/plant|seed|germinat|photosynthesis/.test(t))s.sceneType='plant-cycle';
    else if(/food chain|ecosystem|habitat/.test(t))s.sceneType='food-chain';
    else if(/fraction|decimal|percentage/.test(t))s.sceneType='fraction';
