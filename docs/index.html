@@ -240,6 +240,42 @@ view('home');
    title='Explore the words in a sentence';vals.forEach((v,i)=>inner+='<rect x="'+(10+i*122)+'" y="90" width="112" height="58" rx="9" fill="'+(i===step%vals.length?'#e7bd62':'#e8f0f8')+'" stroke="#294966" stroke-width="2"/><text x="'+(66+i*122)+'" y="125" text-anchor="middle" font-size="16" fill="#17324d">'+esc(v)+'</text>');
   }else if(type==='budget'){
    title='Explore a simple budget';let income=Number(vals[0]||1000),cost=Number(vals[1]||350);inner='<rect x="80" y="65" width="480" height="44" rx="8" fill="#6d9cbd"/><text x="320" y="94" text-anchor="middle" font-size="18" fill="#17324d">Income: R'+income+'</text><rect x="80" y="130" width="'+(480*Math.min(1,cost/Math.max(1,income)))+'" height="44" rx="8" fill="#d6a34d"/><text x="320" y="159" text-anchor="middle" font-size="18" fill="#17324d">Spending: R'+cost+'</text><text x="320" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#17324d">Balance: R'+(income-cost)+'</text>';
+  }else if(type==='living-things'){
+   title='Living or non-living?';let a=[['🌻','Sunflower','Living'],['🐕','Dog','Living'],['🪨','Rock','Non-living'],['🚲','Bicycle','Non-living']];
+   inner=a.map((x,i)=>'<rect x="'+(8+i*158)+'" y="48" width="145" height="150" rx="13" fill="'+(i===step%4?'#fff0c7':'#e8f0f8')+'" stroke="#294966" stroke-width="2"/><text x="'+(80+i*158)+'" y="100" text-anchor="middle" font-size="40">'+x[0]+'</text><text x="'+(80+i*158)+'" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#17324d">'+x[1]+'</text><text x="'+(80+i*158)+'" y="158" text-anchor="middle" font-size="12" fill="#526477">'+x[2]+'</text>').join('');
+  }else if(type==='plant-cycle'){
+   title='Follow the plant life cycle';let a=[['🌰','Seed'],['🌱','Sprout'],['🌿','Young plant'],['🌻','Flower']];
+   inner=a.map((x,i)=>'<rect x="'+(8+i*158)+'" y="48" width="145" height="145" rx="13" fill="'+(i===step%4?'#fff0c7':'#e8f0f8')+'" stroke="#294966" stroke-width="2"/><text x="'+(80+i*158)+'" y="105" text-anchor="middle" font-size="40">'+x[0]+'</text><text x="'+(80+i*158)+'" y="145" text-anchor="middle" font-size="15" fill="#17324d">'+x[1]+'</text>').join('');
+  }else if(type==='food-chain'){
+   title='Follow the flow of energy';let a=[['🌿','Grass'],['🦗','Grasshopper'],['🐸','Frog'],['🐍','Snake']];
+   inner=a.map((x,i)=>'<rect x="'+(8+i*158)+'" y="55" width="145" height="135" rx="13" fill="'+(i===step%4?'#fff0c7':'#e8f0f8')+'" stroke="#294966" stroke-width="2"/><text x="'+(80+i*158)+'" y="103" text-anchor="middle" font-size="38">'+x[0]+'</text><text x="'+(80+i*158)+'" y="140" text-anchor="middle" font-size="14" fill="#17324d">'+x[1]+'</text>'+(i<3?'<path d="M'+(151+i*158)+' 120 h13 l-5 -5 m5 5 l-5 5" fill="none" stroke="#bd8d35" stroke-width="3"/>':'')).join('');
+  }else if(type==='fraction'){
+   title='A fraction is part of a whole';inner='<text x="320" y="35" text-anchor="middle" font-size="20" fill="#17324d">3 out of 8 equal parts = 3/8</text>'+Array.from({length:8},(_,i)=>'<rect x="'+(45+i*69)+'" y="65" width="64" height="70" rx="6" fill="'+(i<3?'#e7bd62':'#e8f0f8')+'" stroke="#294966" stroke-width="2"/>').join('')+'<text x="320" y="175" text-anchor="middle" font-size="14" fill="#526477">Numerator = selected parts • Denominator = all equal parts</text>';
+  }else if(type==='grammar'){
+   title='Look closely at the sentence';let a=['The','curious','learner','reads'],b=['Article','Adjective','Noun','Verb'];
+   inner=a.map((x,i)=>'<rect x="'+(8+i*158)+'" y="65" width="145" height="90" rx="12" fill="'+(i===step%4?'#fff0c7':'#e8f0f8')+'" stroke="#294966" stroke-width="2"/><text x="'+(80+i*158)+'" y="105" text-anchor="middle" font-size="18" fill="#17324d">'+x+'</text><text x="'+(80+i*158)+'" y="133" text-anchor="middle" font-size="13" fill="#526477">'+b[i]+'</text>').join('');
+  }else if(type==='matter'){
+   title='Three states of matter';let a=[['🧊','Solid'],['💧','Liquid'],['☁️','Gas']];
+   inner=a.map((x,i)=>'<rect x="'+(25+i*205)+'" y="45" width="185" height="150" rx="14" fill="'+(i===step%3?'#fff0c7':'#e8f0f8')+'" stroke="#294966" stroke-width="2"/><text x="'+(117+i*205)+'" y="100" text-anchor="middle" font-size="42">'+x[0]+'</text><text x="'+(117+i*205)+'" y="145" text-anchor="middle" font-size="17" fill="#17324d">'+x[1]+'</text>').join('');
+  }else if(type==='forces'){
+   title='A force is a push or a pull';inner='<rect x="260" y="90" width="150" height="65" rx="12" fill="#e8f0f8" stroke="#294966" stroke-width="3"/><circle cx="290" cy="165" r="17" fill="#294966"/><circle cx="380" cy="165" r="17" fill="#294966"/><path d="'+(step%2?'M450 120 H420':'M220 120 H250')+'" stroke="#bd8d35" stroke-width="7"/><text x="335" y="55" text-anchor="middle" font-size="20" fill="#17324d">'+(step%2?'PULL':'PUSH')+'</text>';
+  }else if(type==='design-process'){
+   title='The design process';let a=['Investigate','Design','Make','Evaluate','Improve'];
+   inner=a.map((x,i)=>'<rect x="'+(8+i*127)+'" y="75" width="115" height="78" rx="11" fill="'+(i===step%5?'#fff0c7':'#e8f0f8')+'" stroke="#294966" stroke-width="2"/><text x="'+(65+i*127)+'" y="119" text-anchor="middle" font-size="13" fill="#17324d">'+x+'</text>').join('');
+  }else if(type==='timeline'){
+   title='Put events in time order';inner='<path d="M55 120 H585" stroke="#294966" stroke-width="5"/>'+['Past','Earlier','Later','Present'].map((x,i)=>'<circle cx="'+(75+i*165)+'" cy="120" r="18" fill="'+(i===step%4?'#e7bd62':'#8caec8')+'"/><text x="'+(75+i*165)+'" y="80" text-anchor="middle" font-size="15" fill="#17324d">'+x+'</text>').join('');
+  }else if(type==='map'){
+   title='Read a map and find a place';inner='<rect x="70" y="25" width="500" height="170" rx="12" fill="#e8f3eb" stroke="#294966" stroke-width="2"/><path d="M100 160 L220 40 L340 150 L470 40 L545 160" stroke="#8caec8" stroke-width="18" fill="none"/><path d="M130 55 H500 M130 105 H500 M130 155 H500" stroke="#fff" stroke-width="5"/><circle cx="'+(180+step%4*100)+'" cy="'+(80+step%2*50)+'" r="12" fill="#bd8d35"/>';
+  }else if(type==='needs-wants'){
+   title='Needs and wants are different';inner='<rect x="55" y="45" width="240" height="140" rx="14" fill="#e6f2e9" stroke="#294966" stroke-width="2"/><rect x="345" y="45" width="240" height="140" rx="14" fill="#fff0c7" stroke="#294966" stroke-width="2"/><text x="175" y="85" text-anchor="middle" font-size="19" fill="#17324d">NEEDS</text><text x="175" y="130" text-anchor="middle" font-size="38">🍞 💧 🏠</text><text x="465" y="85" text-anchor="middle" font-size="19" fill="#17324d">WANTS</text><text x="465" y="130" text-anchor="middle" font-size="38">🎮 🧸 🍬</text>';
+  }else if(type==='creative'){
+   title='Art uses different elements';inner='<circle cx="140" cy="100" r="55" fill="#e7bd62"/><path d="M270 130 Q350 15 430 130" fill="none" stroke="#bd8d35" stroke-width="9"/><path d="M500 80 H630 M500 105 H630" stroke="#294966" stroke-width="7"/><text x="140" y="180" text-anchor="middle" font-size="14" fill="#17324d">Colour and shape</text><text x="350" y="180" text-anchor="middle" font-size="14" fill="#17324d">Line and movement</text><text x="565" y="180" text-anchor="middle" font-size="14" fill="#17324d">Sound and rhythm</text>';
+  }else if(type==='life-choice'){
+   title='Think before you choose';let a=['Situation','Choices','Consequences','Safe action'];
+   inner=a.map((x,i)=>'<rect x="'+(8+i*158)+'" y="72" width="145" height="85" rx="12" fill="'+(i===step%4?'#fff0c7':'#e8f0f8')+'" stroke="#294966" stroke-width="2"/><text x="'+(80+i*158)+'" y="120" text-anchor="middle" font-size="14" fill="#17324d">'+x+'</text>').join('');
+  }else if(type==='investigation'){
+   title='Plan a fair investigation';let a=['Question','Prediction','Fair test','Record results'];
+   inner=a.map((x,i)=>'<rect x="'+(8+i*158)+'" y="72" width="145" height="85" rx="12" fill="'+(i===step%4?'#fff0c7':'#e8f0f8')+'" stroke="#294966" stroke-width="2"/><text x="'+(80+i*158)+'" y="120" text-anchor="middle" font-size="14" fill="#17324d">'+x+'</text>').join('');
   }else return '<div class="gm-scene"><b>Visual demonstration</b><p>'+esc(slide.sceneData||'')+'</p></div>';
   let controls=type==='budget'?'':'<div class="gm-scene-controls"><button class="btn light" onclick="gmSceneBack()">Previous</button><span>Step '+(step+1)+'</span><button class="btn gold" onclick="gmSceneNext()">Reveal next</button></div>';
   return '<div class="gm-scene"><div class="gm-scene-title">'+title+'</div><svg viewBox="0 0 640 250" role="img" aria-label="'+title+'">'+inner+'</svg>'+controls+'</div>';
@@ -251,7 +287,41 @@ view('home');
   if(!current)return;stopVoice();
   let c=current,slides=c.slides&&c.slides.length?c.slides:defaultSlides(c);
   playerIndex=Math.max(0,Math.min(playerIndex,slides.length-1));
-  let s=slides[playerIndex],img=safe(s.imageUrl||c.imageUrl),video=safe(s.videoUrl||c.videoUrl),resource=safe(s.resourceUrl||c.resourceUrl);if(!s.sceneType){let t=(c.concept+' '+c.subject).toLowerCase();if(/consecutive|gauss|sum of natural|natural numbers.*sum/.test(t))s.sceneType='pair-sum';else if(/pattern|sequence|number series/.test(t))s.sceneType='sequence';else if(/water cycle/.test(t))s.sceneType='water-cycle';else if(/circuit|electricity|electrical/.test(t))s.sceneType='circuit';else if(/sentence|noun|verb|pronoun|adjective|word order/.test(t))s.sceneType='sentence';else if(/budget|income|expense|profit|loss|money/.test(t))s.sceneType='budget';else s.sceneType='none';if(s.sceneType==='sentence')s.sceneData='The, learner, reads, a, book';if(s.sceneType==='budget')s.sceneData='1000,350';}
+  let s=slides[playerIndex],img=safe(s.imageUrl||c.imageUrl),video=safe(s.videoUrl||c.videoUrl),resource=safe(s.resourceUrl||c.resourceUrl);if(!s.sceneType||s.sceneType==='none'){
+   let t=(c.concept+' '+c.subject).toLowerCase();
+   if(/living|non-living|life process/.test(t))s.sceneType='living-things';
+   else if(/plant|seed|germinat|photosynthesis/.test(t))s.sceneType='plant-cycle';
+   else if(/food chain|ecosystem|habitat/.test(t))s.sceneType='food-chain';
+   else if(/fraction|decimal|percentage/.test(t))s.sceneType='fraction';
+   else if(/water cycle|evaporation|condensation/.test(t))s.sceneType='water-cycle';
+   else if(/circuit|electricity|electrical/.test(t))s.sceneType='circuit';
+   else if(/sentence|noun|verb|pronoun|adjective|word order|grammar|punctuation|phonics|spelling/.test(t))s.sceneType='grammar';
+   else if(/budget|income|expense|profit|loss|money|needs and wants|resources/.test(t))s.sceneType='needs-wants';
+   else if(/consecutive|gauss|sum of natural|natural numbers.*sum/.test(t))s.sceneType='pair-sum';
+   else if(/pattern|sequence|number series/.test(t))s.sceneType='sequence';
+   else if(/measurement|length|mass|capacity|time|perimeter|area/.test(t))s.sceneType='measurement';
+   else if(/shape|geometry|angle|symmetry|space/.test(t))s.sceneType='geometry';
+   else if(/data|graph|chart|table/.test(t))s.sceneType='data';
+   else if(/force|friction|gravity|motion|energy|light|sound/.test(t))s.sceneType='forces';
+   else if(/solid|liquid|gas|matter|material|chemical|physical change/.test(t))s.sceneType='matter';
+   else if(/earth systems|planet earth|solar system|climate|weather|environment/.test(t))s.sceneType='earth-space';
+   else if(/map|direction|place|landscape|settlement|geography/.test(t))s.sceneType='map';
+   else if(/history|heritage|timeline|leader|societ/.test(t))s.sceneType='timeline';
+   else if(/design|technology|structure|mechanical|product|model|process|system/.test(t))s.sceneType='design-process';
+   else if(/art|drama|music|dance|rhythm|creative|performance/.test(t))s.sceneType='creative';
+   else if(/physical education|movement|fitness|health|relationship|identity|responsibility|safety|choice|life skills|life orientation/.test(t))s.sceneType='life-choice';
+   else if(/investigat|scientific skill|experiment/.test(t))s.sceneType='investigation';
+   else if(/reading|comprehension|story|text|vocabulary|listening|speaking|language/.test(t))s.sceneType='grammar';
+   else if(/mathematics/.test(c.subject))s.sceneType='sequence';
+   else if(/natural sciences/.test(c.subject))s.sceneType='investigation';
+   else if(/social sciences/.test(c.subject))s.sceneType='map';
+   else if(/technology/.test(c.subject))s.sceneType='design-process';
+   else if(/ems/.test(c.subject))s.sceneType='needs-wants';
+   else if(/creative arts/.test(c.subject))s.sceneType='creative';
+   else if(/life skills|life orientation/.test(c.subject))s.sceneType='life-choice';
+   else s.sceneType='grammar';
+   if(!s.sceneData&&s.sceneType==='grammar')s.sceneData='The, curious, learner, reads';
+  }
   let activity=s.activity||null,actHtml='';
   if(activity&&activity.prompt){
    actHtml='<div class="gm-activity"><div class="gm-kicker">YOUR TURN</div><h3>'+esc(activity.prompt)+'</h3>'+
@@ -265,7 +335,7 @@ view('home');
    (s.examples?'<div class="gm-slide-example"><b>Example</b><br>'+esc(s.examples)+'</div>':'')+(s.workedSolution?'<div class="gm-slide-example"><b>Teacher worked answer / method</b><br>'+esc(s.workedSolution).replace(/\\n/g,'<br>')+'</div>':'')+
    (s.keyPoint?'<div class="gm-slide-tip"><b>Remember</b><br>'+esc(s.keyPoint)+'</div>':'')+
    (video?'<p><a href="'+esc(video)+'" target="_blank" rel="noopener">▶ Open supporting video</a></p>':'')+(resource?'<p><a href="'+esc(resource)+'" target="_blank" rel="noopener">↗ Open worksheet / presentation / resource</a></p>':'')+
-   '</section><section class="gm-slide-visual">'+(s.sceneType&&s.sceneType!=='none'?gmVisualScene(s):'')+(img?'<img src="'+esc(img)+'" alt="Lesson visual" onerror="this.style.display=\'none\'">':'<div class="gm-visual-placeholder"><div class="gm-orbit">GM</div><b>See it. Hear it. Understand it.</b><span>Interactive learning</span></div>')+
+   '</section><section class="gm-slide-visual">'+(s.sceneType&&s.sceneType!=='none'?gmVisualScene(s):'')+(img?'<img src="'+esc(img)+'" alt="Lesson visual" onerror="this.style.display=\'none\'">':(s.sceneType&&s.sceneType!=='none'?'':'<div class="gm-visual-placeholder"><div class="gm-orbit">GM</div><b>See it. Hear it. Understand it.</b><span>Interactive learning</span></div>'))+
    (s.embedUrl&&safe(s.embedUrl)?'<iframe src="'+esc(s.embedUrl)+'" title="Lesson resource" allowfullscreen loading="lazy"></iframe>':'')+'</section></div>'+
    actHtml+
    '<div class="gm-narration"><div><span class="gm-sound">♫</span><span><b>Lesson narration</b><small>'+(s.audioUrl?'Recorded voice-over':'Computer voice narration')+' • '+esc(s.language||'en-ZA')+'</small></span></div><div class="gm-narration-actions">'+(s.audioUrl?'<audio id="gmSlideAudio" class="gm-audio" controls preload="none" src="'+esc(safe(s.audioUrl))+'"></audio>':'')+'<select id="gmVoiceRate" aria-label="Narration speed"><option value="0.75">0.75×</option><option value="0.9" selected>Normal speed</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option></select><button class="btn gold" onclick="gmSpeakSlide('+playerIndex+')">▶ Play narration</button><button class="btn light" onclick="stopVoice()">Ⅱ Stop</button></div></div>'+
