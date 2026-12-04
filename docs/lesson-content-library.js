@@ -479,6 +479,7 @@ function resolve(c){
  d.example=d.example+(c.examples&&!d.example.includes(c.examples)?'\n\nCourse example: '+c.examples:'');
  d.steps=d.steps.slice(0,4);
  d.visual=p.key;
+ d.visualMarkup=visual[p.key]||null;
  return d;
 }
 window.GM_TOPIC_LESSONS={version:'2026.12.04',resolve};
