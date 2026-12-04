@@ -126,9 +126,9 @@ function visualPanel(){
 function narration(){
  let s=p.slides[ix],v='';
  if(s.visual==='interactive')v=kind==='living'?(selected?({sunflower:'The sunflower is living. It grows, needs water and nutrients, responds to light and can produce seeds.',dog:'The dog is living. It breathes, eats, grows, responds and can reproduce.',rock:'The rock is non-living because it does not carry out life processes.',bicycle:'The bicycle is non-living. It can move when ridden, but movement alone does not make something alive.'}[selected]+' '):'Select the sunflower, dog, rock or bicycle and inspect the evidence. ')+['Growth: living things grow and develop.','Nutrition: living things obtain energy and materials.','Response: living things respond to changes around them.','Reproduction: living things can produce offspring.'][visualStep]:sceneText()+'. '+p.d.steps[visualStep%p.d.steps.length];
- if(s.visual==='check')v=p.d.check+' '+p.d.reason;
- if(s.visual==='guided')v=p.d.question;
- if(s.visual==='independent')v=p.d.question+' '+p.d.steps.join(' ');
+ if(s.visual==='check')v=p.d.check+' Decide whether this statement is true or false.';
+ if(s.visual==='guided')v=p.d.question+' '+p.d.steps.join(' ');
+ if(s.visual==='independent')v=p.d.question;
  if(s.visual==='recap')v=p.d.steps.join(' ');
  return [s.title,s.body,v].filter(Boolean).join(' ');
 }
