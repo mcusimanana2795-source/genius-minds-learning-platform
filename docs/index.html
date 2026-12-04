@@ -60,6 +60,18 @@ function settings(){app.innerHTML=`<h2>Assessment settings</h2><div class="card"
 function saveSettings(){let v=+document.getElementById('threshold').value;if(v<1||v>100||!Number.isFinite(v)){alert('Enter a percentage between 1 and 100.');return}db.threshold=v;save();alert('Mastery threshold saved.');view('settings')}
 function exportCSV(){let rows=[['Learner','Grade','Subject','Term','Topic / concept','Mark achieved','Total marks','Percentage','Achievement grade','Attempt','Date','Written review required'],...db.attempts.map(a=>[a.learner,a.grade,a.subject,a.term,a.concept,a.score,a.max,a.percent,a.gradeBand,a.attempt,new Date(a.date).toLocaleString(),a.needsReview?'Yes':'No'])];let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n');let url=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='genius-minds-assessment-marks.csv';a.click();URL.revokeObjectURL(url)}
 function printTutorResults(){let rows=db.attempts.slice().reverse().map(a=>'<tr><td>'+String(a.learner).replace(/[&<>]/g,'')+'</td><td>Grade '+a.grade+'</td><td>'+String(a.subject).replace(/[&<>]/g,'')+'</td><td>T'+a.term+'</td><td>'+String(a.concept).replace(/[&<>]/g,'')+'</td><td>'+a.score+'/'+a.max+'</td><td>'+a.percent+'%</td><td>'+a.gradeBand+'</td><td>'+new Date(a.date).toLocaleDateString()+'</td></tr>').join('');let w=window.open('','_blank');if(!w)return alert('Please allow pop-ups to print the results report.');w.document.write('<html><head><title>Genius Minds Assessment Report</title><style>body{font:12px Arial;padding:24px}h1{color:#142b46}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:7px;text-align:left}th{background:#eee}</style></head><body><h1>Genius Minds – Assessment Marks</h1><p>Generated '+new Date().toLocaleString()+'</p><table><tr><th>Learner</th><th>Grade</th><th>Subject</th><th>Term</th><th>Concept</th><th>Mark</th><th>%</th><th>Grade</th><th>Date</th></tr>'+rows+'</table><script>window.onload=function(){window.print()}<\\/script><script src="learner-experience.js"></script>
+<script id="gm-initial-render-recovery">
+(function(){
+  function ensureInitialView(){
+    var app=document.getElementById('app');
+    if(app && !app.innerHTML.trim() && typeof window.view==='function'){
+      try{window.view('home')}catch(e){console.error('Genius Minds initial view error:',e)}
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ensureInitialView,{once:true});
+  else ensureInitialView();
+})();
+</script>
 </body></html>');w.document.close()}
 view('home');
 </script>
