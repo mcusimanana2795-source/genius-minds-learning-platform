@@ -479,7 +479,15 @@ function resolve(c){
  d.example=d.example+(c.examples&&!d.example.includes(c.examples)?'\n\nCourse example: '+c.examples:'');
  d.steps=d.steps.slice(0,4);
  d.visual=p.key;
- d.visualMarkup=visual[p.key]||null;
+ const visualKey=({
+  'afrikaans-plural':'language','afrikaans-negation':'language','afrikaans-language':'language','afrikaans-literacy':'language',
+  'english-grammar':'language','english-literacy':'language',
+  'identity':'life','health':'life','relationships':'life','citizenship':'life','life-orientation':'life',
+  'plants':'plants','physical-science':'electricity','technology-systems':'technology',
+  'design':'design','visual-art':'arts','performing-arts':'arts',
+  'ems-foundations':'ems','ems-economy':'ems','history':'history','geography':'geography'
+ })[p.key]||p.key;
+ d.visualMarkup=visual[visualKey]||visual.language;
  return d;
 }
 window.GM_TOPIC_LESSONS={version:'2026.12.04',resolve};
