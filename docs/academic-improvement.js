@@ -5,7 +5,7 @@ const read=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){retu
 const write=d=>{localStorage.setItem(K,JSON.stringify(d));if(typeof db!=='undefined')db=d};
 const who=()=>$('learner')?.value.trim()||'Demo Learner';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const topics=()=> (window.courses||[]).flatMap(c=>(c.concepts||[]).map(x=>({grade:+c.grade,subject:c.subject,term:+c.term,concept:x[0],explain:x[1],examples:x[2],tip:x[3],key:[c.grade,c.subject,c.term,x[0]].join('|')})));
+const topics=()=> ((typeof courses!=='undefined'?courses:[]).flatMap(c=>(c.concepts||[]).map(x=>({grade:+c.grade,subject:c.subject,term:+c.term,concept:x[0],explain:x[1],examples:x[2],tip:x[3],key:[c.grade,c.subject,c.term,x[0]].join('|')}))));
 const tries=()=> (read().attempts||[]).filter(x=>x.learner===who());
 const forTopic=c=>tries().filter(x=>x.key===c.key);
 const last=c=>forTopic(c).slice(-1)[0]||null;
