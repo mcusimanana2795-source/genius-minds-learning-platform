@@ -251,7 +251,7 @@ assessment:[
 {type:'written',section:'SECTION D: Apply your knowledge',marks:6,q:'5. You find a dry seed. A friend says it is non-living because it is not growing. Explain why this conclusion may be incorrect. Use the word dormant and name the conditions needed for germination.',why:'Marking guide (6): explains that a healthy viable seed can be alive while dormant (2); explains dormant means not visibly growing for a period (1); names water (1), air/oxygen (1) and suitable warmth/temperature (1).'}
 ],
 visual:'living'
-}}},
+}},
 {subject:/Natural Sciences and Technology|Natural Sciences/,match:/plants|seed|germination|photosynthesis/i,key:'plants',d:{
 intro:'A dry seed can look inactive. Under suitable conditions it begins to germinate and develops into a new plant.',
 definition:'Germination is the beginning of growth from a seed. Photosynthesis is the process in which green plants use light energy to make glucose from water and carbon dioxide, releasing oxygen.',
