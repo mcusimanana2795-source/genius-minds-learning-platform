@@ -523,7 +523,7 @@ function resolve(c){
  })[p.key]||p.key;
  d.visualMarkup=visual[visualKey]||null;
  // Pass the topic-specific assessment through to the active lesson engine.
- d.assessment=Array.isArray(p.assessment)?p.assessment:[];
+ d.assessment=Array.isArray(d.assessment)?d.assessment:(Array.isArray(p.assessment)?p.assessment:[]);
  return d;
 }
 window.GM_TOPIC_LESSONS={version:'2026.12.04',resolve};
