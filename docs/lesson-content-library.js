@@ -233,17 +233,25 @@ correct:false,reason:'A warm-up happens before activity to prepare the body grad
 visual:'movement'
 }},
 {subject:/Natural Sciences and Technology|Natural Sciences/,match:/living and non-living|life processes|cells|biodiversity/i,key:'living',d:{
-intro:'A plant, a dog, a stone and a toy car may all be found in a garden. Which are living? Movement alone cannot answer this question.',
-definition:'Living things are organisms that carry out life processes. They obtain or make food, release energy, grow, respond to surroundings, remove waste and reproduce.',
-teach:'Animals obtain food by eating; green plants make food using light energy. Living things respire to release energy from food. They grow and develop, respond to changes, remove waste and can reproduce. A seed may be dormant and still be living. A car moves, but its engine is not a biological life process.',
-example:'A dog is living because it eats, respires, grows, responds to sound and can reproduce. A bicycle is non-living: it moves only when a person rides it and does not carry out life processes.',
-steps:['Observe the object carefully.','Check for several life processes, not movement alone.','Consider whether it is dormant or actively growing.','Classify it and support the decision with evidence.'],
-question:'A robot moves and responds to a remote control. Is it living? Explain using life processes.',
-answer:'No. It moves and responds because of its motor and programming, but it does not carry out biological processes such as nutrition, respiration, growth and reproduction.',
-check:'A seed that is dormant is automatically non-living.',
-correct:false,reason:'A dormant seed is living. It can germinate when it receives suitable conditions.',
+intro:'Imagine that you are exploring the school garden. You find a sunflower, a dog, a rock, a bicycle and a dry leaf. Which are living? A scientist does not decide by looking only at movement. Scientists look for evidence of life processes.',
+definition:'Living things are organisms that carry out life processes. They need energy and water, exchange gases with their surroundings, grow and develop, respond to their environment, remove waste and can reproduce when mature. Plants and animals are living things.',
+teach:'Let us look at the life processes in simple terms. Nutrition means getting or making food for energy and growth. Respiration is the process that releases energy from food; it is not the same as simply breathing. Growth means becoming bigger and developing. Response means reacting to a change, such as a plant growing towards light or a person moving away from heat. Excretion means removing waste from the body. Reproduction means producing young or new organisms.\n\nAnimals usually take in food and water. Green plants make their own food using light energy, water and carbon dioxide. Plants also respire, grow, respond and reproduce. A plant is living even though it cannot walk around. A healthy seed can be dormant, which means it is not visibly growing yet, and still be alive.',
+example:'A dog is living because it takes in food and water, respires, grows, responds to sounds and can reproduce. A sunflower is living because it makes food, respires, grows and responds by growing towards light. A bicycle can move, but a person makes it move; the bicycle does not feed, respire, grow or reproduce. A rock is non-living. A wooden desk and a dry fallen leaf are not living now, although they came from things that were once alive. A plastic bottle and a rock were never alive.',
+steps:['Ask: Is this an organism that carries out life processes?','Look for more than one sign: nutrition, respiration, growth, response, excretion and reproduction.','Do not use movement alone. A bicycle moves when a person pedals it, but it is not alive.','Remember that plants are living even though they do not walk.','A dormant seed may still be alive. It can germinate when it has suitable water, air and warmth.','Classify the example and support your answer with scientific evidence.'],
+question:'A learner says that a sunflower cannot be living because it stays in one place. Do you agree? Explain your answer using TWO life-process clues.',
+answer:'No. A sunflower is living. It grows and develops, makes its own food using light, respires, responds by growing towards light and can reproduce by making seeds. It does not need to walk to be alive.',
+check:'A bicycle is living because it can move when someone pedals it.',
+correct:false,
+reason:'False. Movement alone does not prove that something is living. A bicycle is moved by a person and does not carry out life processes such as nutrition, respiration, growth and reproduction.',
+assessment:[
+{type:'mcq',section:'SECTION A: Knowledge and understanding',marks:2,q:'1. Which statement best describes a living thing?',opts:['It carries out life processes such as using energy, growing and responding.','It is anything that can move.','It is anything made by people.','It is anything found outside.'],a:0,why:'Living things carry out life processes. Movement alone is not enough.'},
+{type:'tf',section:'SECTION A: Knowledge and understanding',marks:1,q:'2. A plant is living even though it cannot walk from place to place.',trueA:true,why:'Plants grow, respire, make food and respond to their surroundings. Walking is not required.'},
+{type:'fill',section:'SECTION B: Scientific vocabulary',marks:2,q:'3. Name ONE life process.',a:['nutrition','respiration','growth','response','excretion','reproduction'],why:'Accept any one correct life process: nutrition, respiration, growth, response, excretion or reproduction.'},
+{type:'written',section:'SECTION C: Explain your thinking',marks:4,q:'4. A bicycle moves when a learner pedals it. Explain why the bicycle is non-living. Give TWO reasons.',why:'Marking guide (4): identifies the bicycle as non-living (1); gives two accurate life-process reasons (2); explains that the movement is caused by the learner (1).'},
+{type:'written',section:'SECTION D: Apply your knowledge',marks:6,q:'5. You find a dry seed. A friend says it is non-living because it is not growing. Explain why this conclusion may be incorrect. Use the word dormant and name the conditions needed for germination.',why:'Marking guide (6): explains that a healthy viable seed can be alive while dormant (2); explains dormant means not visibly growing for a period (1); names water (1), air/oxygen (1) and suitable warmth/temperature (1).'}
+],
 visual:'living'
-}},
+}}},
 {subject:/Natural Sciences and Technology|Natural Sciences/,match:/plants|seed|germination|photosynthesis/i,key:'plants',d:{
 intro:'A dry seed can look inactive. Under suitable conditions it begins to germinate and develops into a new plant.',
 definition:'Germination is the beginning of growth from a seed. Photosynthesis is the process in which green plants use light energy to make glucose from water and carbon dioxide, releasing oxygen.',
