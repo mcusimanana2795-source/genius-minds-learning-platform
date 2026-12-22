@@ -90,7 +90,7 @@ function build(){
  {type:'written',section:'SECTION B: Explain and apply',marks:4,q:'Explain what makes something living. Name TWO life processes and give an example of a living thing.',why:'Marking guide: accurate explanation (1); two correct life processes (2); relevant example (1). Accept equivalent scientifically correct wording.'},
  {type:'written',section:'SECTION C: Scientific reasoning',marks:6,q:'A learner finds a dry seed and says it is non-living because it is not growing. Explain why this conclusion may be incorrect. Include the word dormant and describe what the seed needs to germinate.',why:'Marking guide: explains that a viable seed can be alive while dormant (2); explains that dormant means not visibly growing or inactive for a period (1); names water (1), air/oxygen (1) and suitable warmth/temperature (1).'}
  ];
- return {d,slides,assessment};
+ return {d,slides,assessment:d.assessment||assessment};
 }
 function svg(){
  const d=p.d;
