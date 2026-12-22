@@ -244,11 +244,12 @@ check:'A bicycle is living because it can move when someone pedals it.',
 correct:false,
 reason:'False. Movement alone does not prove that something is living. A bicycle is moved by a person and does not carry out life processes such as nutrition, respiration, growth and reproduction.',
 assessment:[
-{type:'mcq',section:'SECTION A: Knowledge and understanding',marks:2,q:'1. Which statement best describes a living thing?',opts:['It carries out life processes such as using energy, growing and responding.','It is anything that can move.','It is anything made by people.','It is anything found outside.'],a:0,why:'Living things carry out life processes. Movement alone is not enough.'},
-{type:'tf',section:'SECTION A: Knowledge and understanding',marks:1,q:'2. A plant is living even though it cannot walk from place to place.',trueA:true,why:'Plants grow, respire, make food and respond to their surroundings. Walking is not required.'},
-{type:'fill',section:'SECTION B: Scientific vocabulary',marks:2,q:'3. Name ONE life process.',a:['nutrition','respiration','growth','response','excretion','reproduction'],why:'Accept any one correct life process: nutrition, respiration, growth, response, excretion or reproduction.'},
-{type:'written',section:'SECTION C: Explain your thinking',marks:4,q:'4. A bicycle moves when a learner pedals it. Explain why the bicycle is non-living. Give TWO reasons.',why:'Marking guide (4): identifies the bicycle as non-living (1); gives two accurate life-process reasons (2); explains that the movement is caused by the learner (1).'},
-{type:'written',section:'SECTION D: Apply your knowledge',marks:6,q:'5. You find a dry seed. A friend says it is non-living because it is not growing. Explain why this conclusion may be incorrect. Use the word dormant and name the conditions needed for germination.',why:'Marking guide (6): explains that a healthy viable seed can be alive while dormant (2); explains dormant means not visibly growing for a period (1); names water (1), air/oxygen (1) and suitable warmth/temperature (1).'}
+{type:'mcq',section:'SECTION A: Knowledge and understanding',marks:2,q:'Which statement best describes a living thing?',opts:['It carries out life processes such as using energy, growing and responding.','It is anything that can move.','It is anything made by people.','It is anything found outside.'],a:0,why:'Living things carry out life processes. Movement alone is not enough.'},
+{type:'tf',section:'SECTION A: Knowledge and understanding',marks:1,q:'A plant is living even though it cannot walk from place to place.',trueA:true,why:'Plants grow, respire, make food and respond to their surroundings. Walking is not required.'},
+{type:'fill',section:'SECTION B: Scientific vocabulary',marks:2,q:'Name ONE life process.',a:['nutrition','respiration','growth','response','excretion','reproduction'],why:'Accept any one correct life process: nutrition, respiration, growth, response, excretion or reproduction.'},
+{type:'match',section:'SECTION B: Classifying examples',marks:3,q:'Match each example to the correct scientific classification.',pairs:[['Sunflower','Living'],['Bicycle','Non-living'],['Healthy dormant seed','Can still be living']],why:'A sunflower carries out life processes. A bicycle does not. A healthy viable seed can remain alive while dormant.'},
+{type:'written',section:'SECTION C: Explain your thinking',marks:4,q:'A bicycle moves when a learner pedals it. Explain why the bicycle is non-living. Give TWO reasons.',why:'Marking guide (4): identifies the bicycle as non-living (1); gives two accurate life-process reasons (2); explains that the movement is caused by the learner (1).'},
+{type:'written',section:'SECTION D: Apply your knowledge',marks:6,q:'You find a dry seed. A friend says it is non-living because it is not growing. Explain why this conclusion may be incorrect. Use the word dormant and name the conditions needed for germination.',why:'Marking guide (6): explains that a healthy viable seed can be alive while dormant (2); explains dormant means not visibly growing for a period (1); names water (1), air/oxygen (1) and suitable warmth/temperature (1).'}
 ],
 visual:'living'
 }},
@@ -526,5 +527,5 @@ function resolve(c){
  d.assessment=Array.isArray(d.assessment)?d.assessment:(Array.isArray(p.assessment)?p.assessment:[]);
  return d;
 }
-window.GM_TOPIC_LESSONS={version:'2026.12.04',resolve};
+window.GM_TOPIC_LESSONS={version:'2026.12.23',resolve};
 })();
