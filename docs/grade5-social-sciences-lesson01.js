@@ -3,9 +3,9 @@
 (function(){
 'use strict';
 const title='Understanding maps and globes';
-if(!Array.isArray(window.courses)) return;
-if(window.courses.some(c=>c.grade===5&&c.subject==='Social Sciences'&&c.term===1&&(c.concepts||[]).some(x=>x[0]===title))) return;
-window.courses.push({
+if(typeof courses==='undefined'||!Array.isArray(courses)) return;
+if(courses.some(c=>c.grade===5&&c.subject==='Social Sciences'&&c.term===1&&(c.concepts||[]).some(x=>x[0]===title))) return;
+courses.push({
  grade:5, subject:'Social Sciences', term:1,
  concepts:[[title,
   'A map is a flat representation of the whole Earth or part of it. A globe is a round model of the Earth. Both help us locate places and understand the world.',
