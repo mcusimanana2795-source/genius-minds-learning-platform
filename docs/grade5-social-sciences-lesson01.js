@@ -5,6 +5,8 @@
 const title='Understanding maps and globes';
 if(typeof courses==='undefined'||!Array.isArray(courses)) return;
 if(courses.some(c=>c.grade===5&&c.subject==='Social Sciences'&&c.term===1&&(c.concepts||[]).some(x=>x[0]===title))) return;
+// Remove generic placeholder Social Sciences units for Grade 5; only publish the approved, fully developed lesson.
+for(let i=courses.length-1;i>=0;i--){if(courses[i].grade===5&&courses[i].subject==='Social Sciences')courses.splice(i,1)}
 courses.push({
  grade:5, subject:'Social Sciences', term:1,
  concepts:[[title,
